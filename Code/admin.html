@@ -1,0 +1,375 @@
+<!--
+    Jahleel Roberts  - 2307549
+    Toni-Ann Hepburn - 1901760
+    Mattew Sullivan  - 2307072
+    Nicholas Rose    - 2405383
+
+    Mon @6pm
+    Web Programming UE1
+    November 26, 2026
+    Group Assignment
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Herbert Morrison Highschool</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="Scripts/database.js" defer></script>
+    <script src="Scripts/authentication.js" defer></script>
+    <script src="Scripts/admin.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div>
+            <a id="school_logo" href="index.html"><img src="../Assets/logo.svg" alt="Herbert Morrison Logo"></a>
+            <a href="index.html" id="header_title"><h1>HERBERT MORRISON HIGHSCHOOL</h1></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#top" aria-current="page">Admin</a></li>
+                <li><a href="admin_grades.html">Grades</a></li>
+                <li><a href="admin_finance.html">Finances</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
+                <li><a href="login.html" class="logout_link">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!--CONTENT-->
+    <main class="centered_content dashboard" id="admin">
+        <header class="dashboard_header">
+            <h1>Student Database</h1>
+            <p>Logged in as: <span id="logged_in_email"></span></p>
+        </header>
+
+        <!--ADDING STUDENT FORM-->
+        <form id="register_student_form">
+            <div class="field">
+                <label for="first_name_admin">First Name</label>
+                <div class="input_box">
+                    <label for="first_name_admin"><span class="material-icons" aria-hidden="true">person</span></label>
+                    <input aria-required="true" required type="text" id="first_name_admin" name="first_name" autocomplete="given-name" placeholder="e.g Jane">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="last_name_admin">Last Name</label>
+                <div class="input_box">
+                    <label for="last_name_admin"><span class="material-icons" aria-hidden="true">person</span></label>
+                    <input aria-required="true" required type="text" id="last_name_admin" name="last_name" autocomplete="family-name" placeholder="e.g Doe">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="student_dob_admin">Date of Birth</label>
+                <div class="input_box">
+                    <label for="student_dob_admin"><span class="material-icons" aria-hidden="true">calendar_today</span></label>
+                    <input aria-required="true" required type="date" id="student_dob_admin" name="student_dob" autocomplete="dob">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="guardian_contact">Guardian Contact</label>
+                <div class="input_box">
+                    <label for="guardian_contact"><span class="material-icons" aria-hidden="true">phone</span></label>
+                    <input aria-required="true" required type="tel" id="guardian_contact" name="guardian_contact" autocomplete="tel" placeholder="( * * * ) * * * - * * * *">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="form_grade">Form #</label>
+                <div class="input_box">
+                    <label for="form_grade"><span class="material-icons" aria-hidden="true">ballot</span></label>
+                    <select aria-required="true" id="form_grade" name="form_grade">
+                        <option value=""> - Select a form # - </option>
+                        <option value="form1"> Form 1 </option>
+                        <option value="form2"> Form 2 </option>
+                        <option value="form3"> Form 3 </option>
+                        <option value="form4"> Form 4 </option>
+                        <option value="form5"> Form 5 </option>
+                        <option value="form6"> Form 6 </option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- This field lets the admin select the student's enrollment cohort -->
+            <div class="field">
+    <label for="student_cohort_admin">Cohort</label>
+
+        <div class="input_box">
+            <label for="student_cohort_admin">
+                <span class="material-icons" aria-hidden="true">school</span>
+            </label>
+
+            <select required id="student_cohort_admin" name="student_cohort">
+                <option value=""> - Select a cohort - </option>
+                <option value="sem1"> Sem 1 2026 </option>
+                <option value="sem2"> Sem 2 2026 </option>
+                <option value="sem3"> Sem 1 2025 </option>
+                <option value="sem4"> Sem 2 2025 </option>
+                <option value="sem5"> Sem 1 2024 </option>
+                <option value="sem6"> Sem 2 2024 </option>
+            </select>
+        </div>
+    </div>
+
+            <button type="submit" value="Submit">Add Student</button>
+        
+        </form>
+
+        <!--STUDENT FILTERS-->
+        <form class="student_filter_form">
+            <div class="field">
+                <label for="admin_student_search">Search</label>
+                <div class="input_box">
+                    <input aria-required="true" required type="text" id="admin_student_search" name="admin_student_search" placeholder="ID or Name">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="admin_cohort_selection">Cohort</label>
+                <div class="input_box">
+                    <select aria-required="true" id="admin_cohort_selection" name="admin_cohort_selection">
+                        <option value=""> - All Cohorts - </option>
+                        <option value="sem1"> Sem 1 2026 </option>
+                        <option value="sem2"> Sem 2 2026 </option>
+                        <option value="sem3"> Sem 1 2025 </option>
+                        <option value="sem4"> Sem 2 2025 </option>
+                        <option value="sem5"> Sem 1 2024 </option>
+                        <option value="sem6"> Sem 2 2024 </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="admin_form_grade_selection">Form</label>
+                <div class="input_box">
+                    <select aria-required="true" id="admin_form_grade_selection" name="admin_cohort_selection">
+                        <option value=""> - All Forms - </option>
+                        <option value="form1"> Form 1 </option>
+                        <option value="form2"> Form 2 </option>
+                        <option value="form3"> Form 3 </option>
+                        <option value="form4"> Form 4 </option>
+                        <option value="form5"> Form 5 </option>
+                        <option value="form6"> Form 6 </option>
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        <div class="table_container">
+        <table class="student_table">
+            <!--TABLE HEADING-->
+            <thead>
+            <tr>
+                <th scope="col">Student ID</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Date of Birth</th>
+                <th scope="col">Form #</th>
+                <th scope="col">Cohort</th>
+                <th scope="col">Guardian Phone</th>
+                <th scope="col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <!--EDITING STUDENT DETAILS SAMPLE-->
+            <tr>
+                <td class="editing_student_data">
+                    <div class="input_box">
+                        <input aria-required="true" required type="text" id="student_id" name="student_id" placeholder="1234567">
+                    </div>
+                </td>
+                <td class="editing_student_data">
+                    <div class="input_box">
+                        <input aria-required="true" required type="text" id="student_full_name" name="student_full_name" placeholder="Jane Doe">
+                    </div>
+                </td>
+                <td class="editing_student_data">
+                    <div class="input_box">
+                        <input aria-required="true" required type="dob" id="student_dob" name="student_dob" placeholder="10/8/2011">
+                    </div>
+                </td>
+                <td class="editing_student_data">
+                    <div class="input_box">
+                        <input aria-required="true" required type="text" id="student_form" name="student_form" placeholder="Form 1">
+                    </div>
+                </td>
+                <td class="editing_student_data">
+                    <div class="input_box">
+                        <input aria-required="true" required type="text" id="student_cohort" name="student_cohort" placeholder="2026 Sem 1">
+                    </div>
+                </td>
+                <td class="editing_student_data">
+                    <div class="input_box">
+                        <input aria-required="true" required type="tel" id="student_guardian" name="student_guardian" placeholder="(876)1234567">
+                    </div>
+                </td>
+                <td class="table_actions">
+                    <button id="student_table_edit" class="active_action">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                    <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                    <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td>1234567</td>
+                <td>Jane Doe</td>
+                <td>10/8/2011</td>
+                <td>Form 1</td>
+                <td>2026 Sem 1</td>
+                <td>(876) 123-4567</td>
+                <td class="table_actions">
+                    <button id="student_table_edit">
+                        <span class="material-icons" title="edit">edit</span>
+                    </button>
+                    
+                    <button>
+                        <span class="material-icons" title="delete">close</span>
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </main>
+
+    <footer>© 2026 Herbert Morrison High School. All rights reserved.</footer>
+</body>
